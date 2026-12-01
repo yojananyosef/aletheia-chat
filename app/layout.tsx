@@ -1,6 +1,8 @@
+import type { CSSProperties } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import { SITE_URL } from '../src/constants/site';
+import { withBase } from '../src/lib/base-path';
 import { SkipLink } from '../src/components/SkipLink';
 import './globals.css';
 
@@ -62,10 +64,15 @@ export default function RootLayout({
 }: {
     children: React.ReactNode;
 }) {
+    const patternVars = {
+        '--chat-pattern': `url(${withBase('/chat-pattern.svg')})`,
+        '--chat-pattern-dark': `url(${withBase('/chat-pattern-dark.svg')})`,
+    } as CSSProperties;
+
     return (
-        <html lang="es" className={`h-full overflow-hidden selection:bg-yellow-200 ${inter.variable} ${spaceGrotesk.variable}`}>
+        <html lang="es" style={patternVars} className={`h-full overflow-hidden selection:bg-yellow-200 ${inter.variable} ${spaceGrotesk.variable}`}>
             <head>
-                <link rel="preload" href="/sounds/pop.mp3" as="audio" type="audio/mpeg" />
+                <link rel="preload" href={withBase("/sounds/pop.mp3")} as="audio" type="audio/mpeg" />
             </head>
             <body className="h-full overflow-hidden antialiased touch-manipulation bg-[#FAF9F5] text-[#141413] dark:bg-[#181715] dark:text-[#EDE9E1]">
                 <SkipLink />

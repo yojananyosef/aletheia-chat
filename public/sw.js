@@ -8,17 +8,24 @@
  * - Resto mismo-origen: network con fallback a caché.
  *
  * Versionar CACHE_PREFIX ante cambios de estrategia para invalidar todo.
+ * El prefijo propio evita borrar las cachés de los otros sitios de Aletheia
+ * que comparten el origen yojananyosef.github.io.
  */
-const CACHE_PREFIX = 'aletheia-v2';
+const CACHE_PREFIX = 'aletheia-chat-v1';
 const STATIC_CACHE = `${CACHE_PREFIX}-static`;
 const DATA_CACHE = `${CACHE_PREFIX}-data`;
 const PAGES_CACHE = `${CACHE_PREFIX}-pages`;
+
+// El worker vive en /<repo>/sw.js. El scope da la base real, así que las rutas
+// funcionan tanto en GitHub Pages (/aletheia-chat/) como en un dominio raíz.
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '');
+const ROOT = `${BASE}/`;
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches
             .open(PAGES_CACHE)
-            .then((cache) => cache.addAll(['/', '/offline']))
+            .then((cache) => cache.addAll([ROOT, `${BASE}/offline`]))
             .then(() => self.skipWaiting()),
     );
 });
@@ -30,7 +37,12 @@ self.addEventListener('activate', (event) => {
             .then((keys) =>
                 Promise.all(
                     keys
-                        .filter((k) => k.startsWith('aletheia-') && !k.startsWith(CACHE_PREFIX))
+                        .filter(
+                            (k) =>
+                                !k.startsWith(CACHE_PREFIX) &&
+                                (k.startsWith('aletheia-chat-') ||
+                                    k.startsWith('aletheia-v2-')),
+                        )
                         .map((k) => caches.delete(k)),
                 ),
             )
@@ -81,24 +93,24 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(request.url);
     if (!isSameOrigin(url)) return;
 
-    if (url.pathname.startsWith('/data/')) {
+    if (url.pathname.startsWith(`${BASE}/data/`)) {
         event.respondWith(cacheFirst(request, DATA_CACHE));
         return;
     }
     if (request.mode === 'navigate') {
         event.respondWith(
             networkFirst(request, PAGES_CACHE, () =>
-                caches.open(PAGES_CACHE).then((cache) => cache.match('/offline')),
+                caches.open(PAGES_CACHE).then((cache) => cache.match(`${BASE}/offline`)),
             ),
         );
         return;
     }
     if (
-        url.pathname.startsWith('/_next/static/') ||
-        url.pathname.startsWith('/sounds/') ||
-        url.pathname.startsWith('/icon') ||
-        url.pathname === '/favicon.ico' ||
-        url.pathname === '/apple-icon.png'
+        url.pathname.startsWith(`${BASE}/_next/static/`) ||
+        url.pathname.startsWith(`${BASE}/sounds/`) ||
+        url.pathname.startsWith(`${BASE}/icon`) ||
+        url.pathname === `${BASE}/favicon.ico` ||
+        url.pathname === `${BASE}/apple-icon.png`
     ) {
         event.respondWith(staleWhileRevalidate(request, STATIC_CACHE));
         return;

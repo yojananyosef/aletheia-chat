@@ -110,13 +110,13 @@
    casi subliminales para que la lectura sobre las burbujas siga siendo la protagonista. */
 .chat-feed {
   background-color: #F7F4ED;
-  background-image: url('/chat-pattern.svg');
+  background-image: var(--chat-pattern, url('/chat-pattern.svg'));
   background-size: 480px 480px;
 }
 
 .dark .chat-feed {
   background-color: #181715;
-  background-image: url('/chat-pattern-dark.svg');
+  background-image: var(--chat-pattern-dark, url('/chat-pattern-dark.svg'));
   background-size: 480px 480px;
 }
 

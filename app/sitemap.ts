@@ -3,6 +3,9 @@ import { BIBLE_BOOKS } from '../src/constants/books';
 import { SITE_URL } from '../src/constants/site';
 import { chaptersFromFs } from '../src/core/services/catalogFs';
 
+export const dynamic = 'force-static';
+
+
 export default function sitemap(): MetadataRoute.Sitemap {
     const fromFs = chaptersFromFs();
     const chapters =
@@ -17,12 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return [
         {
-            url: SITE_URL,
+            url: `${SITE_URL}/`,
             changeFrequency: 'weekly',
             priority: 1,
         },
         ...chapters.map(({ book, chapter }) => ({
-            url: `${SITE_URL}/${book}/${chapter}`,
+            url: `${SITE_URL}/${book}/${chapter}/`,
             changeFrequency: 'monthly' as const,
             priority: 0.7,
         })),

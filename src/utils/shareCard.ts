@@ -8,6 +8,8 @@
  * compone con el mismo balance de líneas que el bubbles del chat.
  */
 
+import { withBase } from '../lib/base-path';
+
 export interface ShareCardMessage {
     /**
      * Id estable del mensaje en el corpus (`g1_3b`). Necesario porque un mismo
@@ -424,7 +426,7 @@ export function drawShareCard(
 async function loadPattern(ctx: CanvasRenderingContext2D): Promise<CanvasPattern | null> {
     if (typeof Image === 'undefined') return null;
     try {
-        const res = await fetch('/chat-pattern.svg');
+        const res = await fetch(withBase('/chat-pattern.svg'));
         if (!res.ok) return null;
         const svg = await res.text();
         const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
