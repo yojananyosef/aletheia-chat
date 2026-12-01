@@ -2,6 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from 'react';
 import { StorageService, NaasSettings } from '../core/services/StorageService';
+import { withBase } from '../lib/base-path';
 
 const DEFAULT_SETTINGS: NaasSettings = { isMuted: false, readingSpeed: 1, theme: 'light' };
 
@@ -34,7 +35,7 @@ export const useAudio = (isMuted: boolean) => {
     const playPop = useCallback(() => {
         if (isMuted || typeof window === 'undefined') return;
         if (!popAudioRef.current) {
-            popAudioRef.current = new Audio('/sounds/pop.mp3');
+            popAudioRef.current = new Audio(withBase('/sounds/pop.mp3'));
             popAudioRef.current.volume = 0.3;
         }
         popAudioRef.current.currentTime = 0;

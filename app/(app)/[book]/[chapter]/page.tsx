@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BIBLE_BOOKS } from '../../../../src/constants/books';
+import { SITE_URL } from '../../../../src/constants/site';
 import { chaptersFromFs } from '../../../../src/core/services/catalogFs';
 import { loadChapterStatic } from '../../../../src/core/services/bibleServer';
 import { ChapterPrerender } from '../../../../src/components/chat/ChapterPrerender';
@@ -31,16 +32,16 @@ export async function generateMetadata(
         title: config ? title : 'Capítulo no encontrado',
         description: config?.description,
         alternates: {
-            canonical: `/${book}/${chapter}`,
+            canonical: `${SITE_URL}/${book}/${chapter}`,
         },
         openGraph: {
             type: 'website',
             locale: 'es_ES',
-            url: `/${book}/${chapter}`,
+            url: `${SITE_URL}/${book}/${chapter}`,
             siteName: 'Aletheia Chat',
             title,
             description: config?.description,
-            images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Aletheia Chat' }],
+            images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: 'Aletheia Chat' }],
         },
     };
 }
