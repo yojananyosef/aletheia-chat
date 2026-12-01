@@ -3,6 +3,9 @@ import { BIBLE_BOOKS } from '../src/constants/books';
 import { SITE_URL } from '../src/constants/site';
 import { chaptersFromFs } from '../src/core/services/catalogFs';
 
+export const dynamic = 'force-static';
+
+
 export default function sitemap(): MetadataRoute.Sitemap {
     const fromFs = chaptersFromFs();
     const chapters =
