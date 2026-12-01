@@ -32,12 +32,12 @@ export async function generateMetadata(
         title: config ? title : 'Capítulo no encontrado',
         description: config?.description,
         alternates: {
-            canonical: `${SITE_URL}/${book}/${chapter}`,
+            canonical: `${SITE_URL}/${book}/${chapter}/`,
         },
         openGraph: {
             type: 'website',
             locale: 'es_ES',
-            url: `${SITE_URL}/${book}/${chapter}`,
+            url: `${SITE_URL}/${book}/${chapter}/`,
             siteName: 'Aletheia Chat',
             title,
             description: config?.description,

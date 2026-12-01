@@ -20,12 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return [
         {
-            url: SITE_URL,
+            url: `${SITE_URL}/`,
             changeFrequency: 'weekly',
             priority: 1,
         },
         ...chapters.map(({ book, chapter }) => ({
-            url: `${SITE_URL}/${book}/${chapter}`,
+            url: `${SITE_URL}/${book}/${chapter}/`,
             changeFrequency: 'monthly' as const,
             priority: 0.7,
         })),
